@@ -1,0 +1,21 @@
+{
+  "name": "interservice",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interservice - a competitive-but-collaborative card game about EU interservice consultation. Singleplayer vs AI. Stylised satire.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:engine": "tsc -p tsconfig.engine.json",
+    "test": "npm run build:engine && node scripts/engine-test.mjs && node scripts/autoplay.mjs 1000",
+    "test:headless": "npm run build:engine && node scripts/autoplay.mjs 1000",
+    "test:ui": "node scripts/ff-drive.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}

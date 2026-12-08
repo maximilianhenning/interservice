@@ -1,0 +1,448 @@
+:root {
+  --paper: #f4ecd8;
+  --ink: #2b2b2b;
+  --accent: #1e3a8a;
+  --red: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.screen {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.game-title {
+  font-size: 2.4rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin: 0.6rem 0 0.2rem;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.subtitle {
+  text-align: center;
+  font-style: italic;
+  margin: 0 0 0.6rem;
+}
+
+.disclaimer {
+  font-size: 0.8rem;
+  color: #666;
+  max-width: 720px;
+  margin: 0.4rem auto 1rem;
+  text-align: center;
+}
+
+.panel {
+  background: #fffdf5;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  box-shadow: 4px 4px 0 rgba(30, 58, 138, 0.25);
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin: 0.8rem 0 0.3rem;
+}
+
+.faction-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.faction-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  padding: 0.5rem;
+  border: 3px solid var(--faction-color, #999);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.faction-card.selected {
+  background: #eef2ff;
+  box-shadow: 0 0 0 3px var(--faction-color, #999);
+}
+
+.faction-icon {
+  font-size: 1.8rem;
+}
+
+.faction-name {
+  font-weight: 700;
+}
+
+.faction-blurb {
+  font-size: 0.72rem;
+  color: #555;
+}
+
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.chip {
+  border: 2px solid var(--accent);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.chip.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: #666;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.select {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.stats {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.12);
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ghost-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ------------------------------ game screen ------------------------------ */
+
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.turn-info {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.conflict-info {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.game-main {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.board-wrap {
+  flex: 0 1 auto;
+  width: min(92vw, 560px);
+}
+
+.board-canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  border: 2px solid #8d99ae;
+  border-radius: 8px;
+  cursor: pointer;
+  outline-offset: 3px;
+}
+
+.side-panel {
+  flex: 1 1 220px;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: #fffdf5;
+  border: 1px solid #ddd;
+}
+
+.player-row.active {
+  border-color: var(--accent);
+  background: #eef2ff;
+  font-weight: 700;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tokens,
+.hand-count {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.message {
+  font-style: italic;
+  color: #444;
+  min-height: 1.4em;
+}
+
+.log-box {
+  background: #fffdf5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.log-line {
+  margin: 0.15rem 0;
+  font-size: 0.78rem;
+  color: #555;
+}
+
+/* hand */
+
+.hand {
+  margin-top: 0.8rem;
+}
+
+.hand-title {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.hand-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hand-card {
+  position: relative;
+  width: 108px;
+  min-height: 132px;
+  border: 3px solid var(--faction-color, #999);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.4rem;
+  text-align: center;
+}
+
+.hand-card.selected {
+  box-shadow: 0 0 0 3px gold;
+  background: #fffbe6;
+}
+
+.hand-card.hidden-card {
+  background: var(--accent);
+  color: #f4ecd8;
+}
+
+.redink-card {
+  border-style: double;
+  border-width: 4px;
+}
+
+.redink-stamp {
+  color: var(--red);
+  font-size: 1.4rem;
+}
+
+.hand-card-icon {
+  font-size: 1.7rem;
+}
+
+.hand-card-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.hand-card-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.hand-card-sub {
+  font-size: 0.62rem;
+  color: #666;
+}
+
+.card-back-label {
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.hand-card-num {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  font-size: 0.65rem;
+  color: #999;
+}
+
+/* overlays */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 30, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 1rem;
+}
+
+.rules-panel {
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.rules-goal {
+  font-weight: 600;
+}
+
+.rule-line {
+  margin: 0.35rem 0;
+  font-size: 0.92rem;
+}
+
+.tutorial-overlay {
+  /* non-blocking: the player must still be able to select cards and click the board */
+  pointer-events: none;
+}
+
+.tutorial-panel {
+  max-width: 460px;
+  pointer-events: auto;
+}
+
+.tutorial-text {
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.gameover-panel {
+  max-width: 480px;
+  text-align: center;
+}
+
+.gameover-panel h2 {
+  color: var(--accent);
+  margin-top: 0;
+}
+
+.gameover-reason {
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.seed {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+@media (max-width: 720px) {
+  .game-main {
+    flex-direction: column;
+  }
+  .board-wrap {
+    width: 100%;
+  }
+}
