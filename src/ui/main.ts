@@ -634,7 +634,8 @@ function renderGame(): void {
   };
 
   // tutorial overlay
-  if (ui.tutorialStep !== null) renderTutorial();
+  if (ui.tutorialStep !== null && s.phase === 'playing') renderTutorial();
+  else document.querySelectorAll('.tutorial-overlay').forEach((n) => n.remove());
 
   // game over overlay
   if (s.phase === 'over' && s.winner) renderGameOver();
@@ -691,6 +692,7 @@ function renderTutorial(): void {
   const tu = T().tutorial;
   const step = ui.tutorialStep ?? 0;
   const texts = [tu.step1, tu.step2, tu.step3, tu.step4, tu.step5];
+  document.querySelectorAll('.tutorial-overlay').forEach((n) => n.remove());
   const overlay = el('div', 'overlay tutorial-overlay');
   const card = el('div', 'panel tutorial-panel');
   card.appendChild(el('p', 'tutorial-text', texts[step] ?? tu.step5));
@@ -730,6 +732,9 @@ function renderGameOver(): void {
   const o = T().over;
   const w = s.players[s.winner.playerId];
   const isYou = s.winner.playerId === 0;
+  document.querySelectorAll('.overlay').forEach((n) => {
+    if (n.querySelector('.gameover-panel')) n.remove();
+  });
   const overlay = el('div', 'overlay');
   const card = el('div', 'panel gameover-panel');
   const reasonKey = s.winner.reason;
